@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: black
+        name: black
+        entry: .venv/Scripts/black.exe --check
+        language: system
+        files: ^(src|tests|config|scripts)/.*\.py$
+        types: [python]
+      - id: ruff
+        name: ruff
+        entry: .venv/Scripts/ruff.exe check
+        language: system
+        files: ^(src|tests|config|scripts)/.*\.py$
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: .venv/Scripts/ruff.exe format --check
+        language: system
+        files: ^(src|tests|config|scripts)/.*\.py$
+        types: [python]
